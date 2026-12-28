@@ -2365,9 +2365,9 @@ html {
 }
 
 .footer-bottom {
-	border-top: 1px solid #e5e7eb;
-	color: #565b61;
-	background: #f5f6f7;
+	border-top: 1px solid #ffffff1e;
+	color: #aeb1b5;
+	background: #202124;
 	font-size: 12px;
 }
 
@@ -2384,13 +2384,13 @@ html {
 	display: flex;
 	gap: 7px;
 	align-items: center;
-	color: var(--dark);
+	color: #e8e8e8;
 	white-space: nowrap;
 	text-decoration: none;
 }
 
 .footer-bottom a:hover {
-	color: #b93e09;
+	color: #ff945c;
 }
 
 @media(max-width:1000px) {
@@ -6053,14 +6053,14 @@ main section[id] {
 
 .footer-bottom .ru-credit a {
 	display: inline;
-	color: var(--dark);
+	color: #fff;
 	font-weight: 650;
 	text-decoration: none;
 	transition: color .25s;
 }
 
 .footer-bottom .ru-credit a:hover,.footer-bottom .ru-credit a:focus-visible {
-	color: #b93e09;
+	color: #ff945c;
 }
 
 .ru-scroll-top {
@@ -7512,7 +7512,8 @@ main section[id],#contato {
 /* Formas de pagamento no rodapé */
 
 .footer-payments {
-	border-top: 1px solid #e5e7eb;
+	background: #202124;
+	border-top: 1px solid #202124;
 }
 
 .footer-payments-content {
@@ -7528,7 +7529,7 @@ main section[id],#contato {
 	margin: 0;
 	font-size: 15px;
 	font-weight: 700;
-	color: var(--dark);
+	color: #fff;
 }
 
 .footer-payments img {
