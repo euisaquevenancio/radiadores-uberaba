@@ -549,7 +549,7 @@ document.addEventListener('keydown', e => {
 			showView('home');
 			search.value = '';
 			typed = '';
-			document.title = 'Radiadores Uberaba | Radiadores e Climatização';
+			document.title = 'Radiadores Uberaba | Radiadores e Ar-Condicionado em Curitiba';
 			const target = path.startsWith('#') ? $(path.slice(1)): null;
 			if (target) requestAnimationFrame(() => target.scrollIntoView({
 				block: 'start',

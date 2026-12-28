@@ -7505,3 +7505,50 @@ main section[id],#contato {
 		transition: none!important;
 	}
 }
+
+
+/* Formas de pagamento no rodapé */
+
+.footer-payments {
+	border-top: 1px solid #ffffff1e;
+}
+
+.footer-payments-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+.footer-payments h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.footer-payments img {
+	display: block;
+	width: 260px;
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+	background-color: #000;
+}
+
+@media (max-width: 575px) {
+	.footer-payments-content {
+		flex-direction: column;
+		justify-content: center;
+		gap: 10px;
+		padding-top: 20px;
+		padding-bottom: 20px;
+		text-align: center;
+	}
+
+	.footer-payments img {
+		width: 250px;
+	}
+}
