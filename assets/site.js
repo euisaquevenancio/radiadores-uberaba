@@ -1,3 +1,17 @@
+// Prevenir o arraste de imagens estáticas, dinâmicas e vinculadas.
+document.addEventListener('dragstart', event => {
+	const target = event.target;
+
+	if (!(target instanceof Element)) return;
+
+	const isImage = target.closest('img');
+	const imageLink = target.closest('a')?.querySelector('img');
+
+	if (isImage || imageLink) {
+		event.preventDefault();
+	}
+}, true);
+
 // Catálogo de produtos
 const catalogoProdutos =[
 	{
@@ -409,7 +423,7 @@ document.addEventListener('keydown', e => {
 	}
 	let state = defaults(), currentView = 'home', currentHash = '', selected = -1, suggestionItems =[], typed = '';
 	function card(p, fromHome = false) {
-		return '<a class="shop-product" href="' + esc(productURL(p, fromHome ? defaults(): state, fromHome)) + '"><span class="shop-product-photo"><img src="' + p.image + '" alt="" loading="lazy" decoding="async"><span class="shop-photo-label">Imagem ilustrativa</span></span><span class="shop-product-body"><span class="shop-product-category">' + esc(p.category) + '</span><span class="shop-product-name">' + esc(p.title) + '</span><span class="shop-product-application">' + esc(p.app) + '</span><span class="shop-product-code">' + (p.ref ? 'Ref. ' + esc(p.ref): p.brand ? esc(p.brand): '&nbsp;') + '</span><span class="shop-product-bottom"><span class="shop-price">Sob consulta</span><span class="shop-product-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></span></span></a>';
+		return '<a class="shop-product" href="' + esc(productURL(p, fromHome ? defaults(): state, fromHome)) + '"><span class="shop-product-photo"><img draggable="false" src="' + p.image + '" alt="" loading="lazy" decoding="async"><span class="shop-photo-label">Imagem ilustrativa</span></span><span class="shop-product-body"><span class="shop-product-category">' + esc(p.category) + '</span><span class="shop-product-name">' + esc(p.title) + '</span><span class="shop-product-application">' + esc(p.app) + '</span><span class="shop-product-code">' + (p.ref ? 'Ref. ' + esc(p.ref): p.brand ? esc(p.brand): '&nbsp;') + '</span><span class="shop-product-bottom"><span class="shop-price">Sob consulta</span><span class="shop-product-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></span></span></a>';
 	}
 	// Editorial selection; no claim of sales data.
 	$('featured-products').innerHTML =['rad-santafe20', 'fan-polo', 'def-tucson', 'adi-acdelco', 'rad-santana', 'fan-pajero'].map(id => byId.get(id)).filter(Boolean).map(p => card(p, true)).join('');
@@ -625,7 +639,7 @@ document.addEventListener('keydown', e => {
 				busca: q
 			})
 		});
-		suggestions.innerHTML = (found.length ? '<div class="ru-suggest-heading" role="presentation">Sugestões de produtos</div>': '<div class="ru-suggest-heading" role="presentation">Nenhuma sugestão imediata</div>') + suggestionItems.map((item, i) => '<div id="ru-suggest-' + i + '" role="option" aria-selected="false" data-suggestion="' + i + '" class="ru-suggest-option' + (!item.p ? ' ru-suggest-all': '') + '">' + (item.p ? '<img src="' + item.p.image + '" alt=""><span><strong>' + esc(item.label) + '</strong><small>' + esc(item.p.app) + (item.p.ref ? ' · Ref. ' + esc(item.p.ref): '') + '</small></span>': '<span>' + esc(item.label) + '</span>') + '<i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>').join('');
+		suggestions.innerHTML = (found.length ? '<div class="ru-suggest-heading" role="presentation">Sugestões de produtos</div>': '<div class="ru-suggest-heading" role="presentation">Nenhuma sugestão imediata</div>') + suggestionItems.map((item, i) => '<div id="ru-suggest-' + i + '" role="option" aria-selected="false" data-suggestion="' + i + '" class="ru-suggest-option' + (!item.p ? ' ru-suggest-all': '') + '">' + (item.p ? '<img draggable="false" src="' + item.p.image + '" alt=""><span><strong>' + esc(item.label) + '</strong><small>' + esc(item.p.app) + (item.p.ref ? ' · Ref. ' + esc(item.p.ref): '') + '</small></span>': '<span>' + esc(item.label) + '</span>') + '<i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>').join('');
 		suggestions.hidden = false;
 		search.setAttribute('aria-expanded', 'true');
 	}
@@ -899,6 +913,7 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 	}
 	function createPhoto(slide) {
 		const image = new Image();
+		image.draggable = false;
 		image.alt = '';
 		image.width = 766;
 		image.height = 510;

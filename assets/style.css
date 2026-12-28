@@ -7534,8 +7534,6 @@ main section[id],#contato {
 	width: 260px;
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
-	background-color: #000;
 }
 
 @media (max-width: 575px) {
@@ -7551,4 +7549,17 @@ main section[id],#contato {
 	.footer-payments img {
 		width: 250px;
 	}
+}
+
+
+/* Prevenção de arraste das imagens */
+
+img {
+	-webkit-user-drag: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+a:has(img) {
+	-webkit-user-drag: none;
 }
