@@ -7672,6 +7672,24 @@ a:has(img) {
 .ru-qty button { width: 34px; height: 36px; background: #f4f5f6; color: var(--dark); border: 0; font-size: 20px; line-height: 1; }
 .ru-qty button:not(:disabled):hover { background: #ffe9db; color: #a83b0d; }
 .ru-qty button:disabled { opacity: .4; cursor: default; }
+.ru-qty-input {
+	width: 44px;
+	height: 36px;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	color: var(--dark);
+	text-align: center;
+	font-size: 16px;
+	font-weight: 700;
+	appearance: textfield;
+	-moz-appearance: textfield;
+}
+.ru-qty-input::-webkit-inner-spin-button,
+.ru-qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ru-qty-input:focus { outline: 2px solid var(--orange); outline-offset: -2px; }
+.ru-qty:focus-within { border-color: var(--orange); }
 .ru-qty span { min-width: 30px; text-align: center; font-weight: 700; font-size: 14px; }
 .ru-cart-remove { width: 36px; height: 36px; border-radius: 7px; font-size: 16px; }
 .ru-cart-remove:hover { background: #fff0e7; }

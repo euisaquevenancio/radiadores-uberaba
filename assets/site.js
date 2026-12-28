@@ -649,7 +649,7 @@ document.addEventListener('keydown', e => {
 		$('quote-total').textContent = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
 		$('quote-items').innerHTML = [...cart].map(([id, qty]) => {
 			const p = byId.get(id);
-			return '<article class="ru-cart-row"><a class="ru-cart-img" href="' + esc(productURL(p, defaults())) + '"><img src="' + p.image + '" alt="" loading="lazy" draggable="false"></a><div class="ru-cart-item-info"><span class="shop-product-category">' + esc(p.category) + '</span><a class="ru-cart-item-title" href="' + esc(productURL(p, defaults())) + '">' + esc(p.title) + '</a><small>' + esc(p.app) + '</small>' + (p.ref ? '<small>Ref. ' + esc(p.ref) + '</small>' : '') + '</div><div class="ru-qty"><button type="button" data-quote-qty="' + esc(id) + '" data-delta="-1" aria-label="Diminuir quantidade de ' + esc(p.title) + '" ' + (qty <= 1 ? 'disabled' : '') + '>−</button><span aria-label="Quantidade">' + qty + '</span><button type="button" data-quote-qty="' + esc(id) + '" data-delta="1" aria-label="Aumentar quantidade de ' + esc(p.title) + '" ' + (qty >= 99 ? 'disabled' : '') + '>+</button></div><button type="button" class="ru-cart-remove" data-quote-remove="' + esc(id) + '" aria-label="Remover ' + esc(p.title) + '"><i class="bi bi-trash" aria-hidden="true"></i></button></article>';
+			return '<article class="ru-cart-row"><a class="ru-cart-img" href="' + esc(productURL(p, defaults())) + '"><img src="' + p.image + '" alt="" loading="lazy" draggable="false"></a><div class="ru-cart-item-info"><span class="shop-product-category">' + esc(p.category) + '</span><a class="ru-cart-item-title" href="' + esc(productURL(p, defaults())) + '">' + esc(p.title) + '</a><small>' + esc(p.app) + '</small>' + (p.ref ? '<small>Ref. ' + esc(p.ref) + '</small>' : '') + '</div><div class="ru-qty"><button type="button" data-quote-qty="' + esc(id) + '" data-delta="-1" aria-label="Diminuir quantidade de ' + esc(p.title) + '" ' + (qty <= 1 ? 'disabled' : '') + '>−</button><input type="number" class="ru-qty-input" data-quote-input="' + esc(id) + '" min="1" max="99" step="1" inputmode="numeric" value="' + qty + '" aria-label="Quantidade de ' + esc(p.title) + '"><button type="button" data-quote-qty="' + esc(id) + '" data-delta="1" aria-label="Aumentar quantidade de ' + esc(p.title) + '" ' + (qty >= 99 ? 'disabled' : '') + '>+</button></div><button type="button" class="ru-cart-remove" data-quote-remove="' + esc(id) + '" aria-label="Remover ' + esc(p.title) + '"><i class="bi bi-trash" aria-hidden="true"></i></button></article>';
 		}).join('');
 		updateCartBadge();
 		updateMessage();
@@ -677,16 +677,68 @@ document.addEventListener('keydown', e => {
 		if (fromDetail) setDetailQuantity(1);
 		showQuoteConfirmation(p, quantity, add, e.detail === 0);
 	});
+	// Atualiza a quantidade sem recriar a linha, preservando o foco durante a digitação.
+	function updateQuoteQuantity(input, quantity, normalize = false) {
+		const id = input.dataset.quoteInput;
+		if (!cart.has(id)) return;
+
+		const changed = cart.get(id) !== quantity;
+		cart.set(id, quantity);
+		if (normalize) input.value = String(quantity);
+
+		const controls = input.closest('.ru-qty');
+		controls.querySelector('[data-delta="-1"]').disabled = quantity <= 1;
+		controls.querySelector('[data-delta="1"]').disabled = quantity >= 99;
+
+		if (changed) {
+			persistCart();
+			updateCartBadge();
+			$('quote-total').textContent = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
+			updateMessage();
+		}
+	}
+
+	function finishQuoteQuantity(input) {
+		const raw = input.valueAsNumber;
+		const previous = cart.get(input.dataset.quoteInput);
+		const quantity = Number.isFinite(raw) ? Math.max(1, Math.min(99, Math.floor(raw))) : previous;
+		updateQuoteQuantity(input, quantity, true);
+	}
+
+	$('quote-items').addEventListener('input', e => {
+		const input = e.target.closest('[data-quote-input]');
+		if (!input) return;
+		const quantity = input.valueAsNumber;
+		if (Number.isInteger(quantity) && quantity >= 1 && quantity <= 99) {
+			updateQuoteQuantity(input, quantity);
+		}
+	});
+	$('quote-items').addEventListener('focusout', e => {
+		const input = e.target.closest('[data-quote-input]');
+		if (input) finishQuoteQuantity(input);
+	});
+	$('quote-items').addEventListener('change', e => {
+		const input = e.target.closest('[data-quote-input]');
+		if (input) finishQuoteQuantity(input);
+	});
+	$('quote-items').addEventListener('keydown', e => {
+		const input = e.target.closest('[data-quote-input]');
+		if (!input || e.key !== 'Enter') return;
+		e.preventDefault();
+		finishQuoteQuantity(input);
+	});
+
 	$('quote-items').addEventListener('click', e => {
 		const quantity = e.target.closest('[data-quote-qty]');
 		const remove = e.target.closest('[data-quote-remove]');
 		if (quantity) {
 			const id = quantity.dataset.quoteQty;
 			if (!cart.has(id)) return;
-			cart.set(id, Math.max(1, Math.min(99, cart.get(id) + Number(quantity.dataset.delta))));
-			commitCart();
-			const replacement = Array.from($('quote-items').querySelectorAll('[data-quote-qty]')).find(b => b.dataset.quoteQty === id && b.dataset.delta === quantity.dataset.delta && !b.disabled);
-			replacement?.focus({preventScroll: true});
+			const input = quantity.closest('.ru-qty').querySelector('[data-quote-input]');
+			if (!input) return;
+			const next = Math.max(1, Math.min(99, cart.get(id) + Number(quantity.dataset.delta)));
+			updateQuoteQuantity(input, next, true);
+			if (quantity.disabled) input.focus({preventScroll: true});
 		} else if (remove) {
 			cart.delete(remove.dataset.quoteRemove);
 			commitCart();
