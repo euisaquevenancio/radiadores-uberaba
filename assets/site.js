@@ -23,7 +23,15 @@ const catalogoProdutos =[
 		"brand": "",
 		"featured": false,
 		"image": "assets/produtos/rad-santana.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Volkswagen",
+		"model": "Santana / Quantum / Versailles / Royale",
+		"year": "1995",
+		"engine": "",
+		"line": "Radiadores para carros",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "rad-santafe35",
@@ -34,7 +42,15 @@ const catalogoProdutos =[
 		"brand": "",
 		"featured": false,
 		"image": "assets/produtos/rad-santafe35.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Hyundai",
+		"model": "Santa Fé",
+		"year": "2011 em diante",
+		"engine": "3.5",
+		"line": "Radiadores para carros",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "rad-santafe20",
@@ -42,21 +58,53 @@ const catalogoProdutos =[
 		"title": "Radiador Santa Fé 2.0",
 		"app": "Hyundai · 2013 a 2018",
 		"ref": "56432 BR",
-		"brand": "",
+		"brand": "Tecfan",
 		"featured": false,
 		"image": "assets/produtos/rad-santafe20.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Hyundai",
+		"model": "Santa Fé",
+		"year": "2013 a 2018",
+		"engine": "2.0",
+		"line": "Radiadores para carros",
+		"oem": [
+			"253102B970",
+			"25310-2B970",
+			"253102B990",
+			"25310-2B990",
+			"253102P360",
+			"25310-2P360",
+			"253102P370",
+			"25310-2P370"
+		],
+		"ean": "7908176633707",
+		"warranty": "3 meses"
 	},
 	{
 		"id": "fan-polo",
 		"category": "Eletroventiladores",
 		"title": "Ventoinha Polo / Virtus 1.0",
 		"app": "Volkswagen · 2018 em diante · com ar",
-		"ref": "",
+		"ref": "223310",
 		"brand": "Tecfan",
 		"featured": true,
 		"image": "assets/produtos/fan-polo.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Volkswagen",
+		"model": "Polo / Virtus",
+		"year": "2018 em diante",
+		"engine": "1.0",
+		"line": "",
+		"oem": [
+			"2GB.121.207",
+			"2GB.121.203",
+			"2GB121207",
+			"2GB121203",
+			"1557192B",
+			"5020913"
+		],
+		"ean": "",
+		"warranty": "3 meses"
 	},
 	{
 		"id": "fan-peugeot",
@@ -67,7 +115,15 @@ const catalogoProdutos =[
 		"brand": "",
 		"featured": true,
 		"image": "assets/produtos/fan-peugeot.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Peugeot",
+		"model": "308 / 5008",
+		"year": "2020 em diante",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "fan-pajero",
@@ -78,7 +134,15 @@ const catalogoProdutos =[
 		"brand": "Tecfan",
 		"featured": true,
 		"image": "assets/produtos/fan-pajero.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Mitsubishi",
+		"model": "Pajero GLS",
+		"year": "1992 a 2000",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "def-uno",
@@ -89,7 +153,15 @@ const catalogoProdutos =[
 		"brand": "Valeo",
 		"featured": false,
 		"image": "assets/produtos/def-uno.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Fiat",
+		"model": "Uno Fire",
+		"year": "",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "def-tucson",
@@ -100,7 +172,15 @@ const catalogoProdutos =[
 		"brand": "",
 		"featured": false,
 		"image": "assets/produtos/def-tucson.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Hyundai",
+		"model": "Tucson",
+		"year": "2006 em diante",
+		"engine": "2.7",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "def-hilux",
@@ -111,7 +191,15 @@ const catalogoProdutos =[
 		"brand": "",
 		"featured": false,
 		"image": "assets/produtos/def-hilux.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "Toyota",
+		"model": "Hilux Diesel",
+		"year": "2016 em diante",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "adi-dhelpi",
@@ -122,7 +210,15 @@ const catalogoProdutos =[
 		"brand": "Dhelpi",
 		"featured": false,
 		"image": "assets/produtos/adi-dhelpi.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "",
+		"model": "",
+		"year": "",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "adi-acdelco",
@@ -133,7 +229,15 @@ const catalogoProdutos =[
 		"brand": "ACDelco",
 		"featured": false,
 		"image": "assets/produtos/adi-acdelco.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "",
+		"model": "",
+		"year": "",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	},
 	{
 		"id": "adi-bardahl",
@@ -144,7 +248,15 @@ const catalogoProdutos =[
 		"brand": "Bardahl",
 		"featured": false,
 		"image": "assets/produtos/adi-bardahl.webp",
-		"imageType": "Imagem ilustrativa"
+		"imageType": "Imagem ilustrativa",
+		"make": "",
+		"model": "",
+		"year": "",
+		"engine": "",
+		"line": "",
+		"oem": [],
+		"ean": "",
+		"warranty": ""
 	}
 ];
 
@@ -265,7 +377,8 @@ document.addEventListener('keydown', e => {
 	const views = {
 		home: $('home-view'),
 		catalog: $('nossos-produtos'),
-		detail: $('product-detail')
+		detail: $('product-detail'),
+		cart: $('quote-cart')
 	};
 	const fields = {
 		categoria: $('shop-category'),
@@ -288,7 +401,7 @@ document.addEventListener('keydown', e => {
 	const words = s => normalize(s).split(' ').filter(Boolean);
 	const makes =['Hyundai', 'Volkswagen', 'Peugeot', 'Mitsubishi', 'Fiat', 'Toyota'];
 	function extractMake(p) {
-		return makes.find(m => words(p.app).includes(normalize(m))) || (p.id === 'rad-santana' ? 'Volkswagen': '')
+		return p.make || makes.find(m => words(p.app).includes(normalize(m))) || (p.id === 'rad-santana' ? 'Volkswagen': '')
 	}
 	function extractYears(s) {
 		const match = String(s).match(/\b((?:19|20)\d{2})\b(?:\s*(?:a|até)\s*((?:19|20)\d{2})\b|\s*em diante)?/i);
@@ -301,11 +414,12 @@ document.addEventListener('keydown', e => {
 	const indexed = products.map(p => ({
 		...p,
 		make: extractMake(p),
-		years: extractYears(p.app),
+		years: extractYears(p.year || p.app),
 		titleN: normalize(p.title),
 		refN: compact(p.ref),
-		all: normalize([p.title, p.app, p.category, p.ref, p.brand, extractMake(p)].join(' ')),
-		tokens: words([p.title, p.app, p.category, p.ref, p.brand, extractMake(p)].join(' '))
+		codeNs: [...(p.oem || []), p.ean].filter(Boolean).map(compact),
+		all: normalize([p.title, p.app, p.category, p.line, p.ref, p.brand, p.model, p.year, p.engine, ...(p.oem || []), p.ean, extractMake(p)].join(' ')),
+		tokens: words([p.title, p.app, p.category, p.line, p.ref, p.brand, p.model, p.year, p.engine, ...(p.oem || []), p.ean, extractMake(p)].join(' '))
 	}));
 	const canonical = t => ({
 		ventoinha: 'eletroventilador',
@@ -343,9 +457,10 @@ document.addEventListener('keydown', e => {
 		const q = normalize(query);
 		if (!q) return 1;
 		const qCompact = compact(query);
-		if (p.refN && qCompact === p.refN) return 10000;
+		if ((p.refN && qCompact === p.refN) || p.codeNs.includes(qCompact)) return 10000;
 		const terms = words(q);
 		let score = p.titleN.includes(q) ? 80: p.all.includes(q) ? 40: 0;
+		if (qCompact.length >= 5 && p.codeNs.some(code => code.includes(qCompact))) return 500;
 		if (qCompact.length >= 5 && compact(p.title).includes(qCompact)) {
 			score += 25;
 			if (terms.length === 1) return score + 16;
@@ -365,15 +480,21 @@ document.addEventListener('keydown', e => {
 		}
 		return score;
 	}
+	function matchesCategory(p, category) {
+		return !category || p.category === category || p.line === category;
+	}
+	function relatedScore(p, original) {
+		return (p.make && p.make === extractMake(original) ? 4 : 0) + (p.line && p.line === original.line ? 2 : 0) + (p.brand && p.brand === original.brand ? 1 : 0);
+	}
 	function find(state) {
 		let result = indexed.map(p => ({
 			p,
 			score: rank(p, state.busca)
 		})).filter(({
 			p, score
-		}) => score > 0 && (!state.categoria || p.category === state.categoria) && (!state.marca || p.brand === state.marca) && (!state.montadora || p.make === state.montadora) && (!state.ano || inYear(p, Number(state.ano))));
+		}) => score > 0 && matchesCategory(p, state.categoria) && (!state.similares || p.id !== state.similares && p.category === byId.get(state.similares)?.category) && (!state.marca || p.brand === state.marca) && (!state.montadora || p.make === state.montadora) && (!state.ano || inYear(p, Number(state.ano))));
 		if (state.ordem === 'az' || state.ordem === 'za') result.sort((a, b) => a.p.title.localeCompare(b.p.title, 'pt-BR') * (state.ordem === 'az' ? 1: -1));
-		else result.sort((a, b) => b.score - a.score);
+		else result.sort((a, b) => state.similares ? relatedScore(b.p, byId.get(state.similares)) - relatedScore(a.p, byId.get(state.similares)) || b.score - a.score : b.score - a.score);
 		return result.map(x => x.p);
 	}
 	function fillOptions(field, values) {
@@ -393,6 +514,7 @@ document.addEventListener('keydown', e => {
 		ano: '',
 		marca: '',
 		ordem: 'default',
+		similares: '',
 		pagina: 1
 	});
 	function parseState(params) {
@@ -400,6 +522,7 @@ document.addEventListener('keydown', e => {
 		for (const k of['busca', 'categoria', 'montadora', 'ano', 'marca', 'ordem']) v[k] = params.get(k) || v[k];
 		v.busca = v.busca.slice(0, 200).trim();
 		if (!allowedCategories.includes(v.categoria)) v.categoria = '';
+		v.similares = byId.has(params.get('similares')) ? params.get('similares') : '';
 		for (const k of['montadora', 'marca']) if (!Array.from(fields[k].options).some(x => x.value === v[k])) v[k] = '';
 		if (!/^\d{4}$/.test(v.ano) || +v.ano < 1900 || +v.ano > 2100) v.ano = '';
 		if (!['default', 'az', 'za'].includes(v.ordem)) v.ordem = 'default';
@@ -423,13 +546,150 @@ document.addEventListener('keydown', e => {
 	}
 	let state = defaults(), currentView = 'home', currentHash = '', selected = -1, suggestionItems =[], typed = '';
 	function card(p, fromHome = false) {
-		return '<a class="shop-product" href="' + esc(productURL(p, fromHome ? defaults(): state, fromHome)) + '"><span class="shop-product-photo"><img draggable="false" src="' + p.image + '" alt="" loading="lazy" decoding="async"><span class="shop-photo-label">Imagem ilustrativa</span></span><span class="shop-product-body"><span class="shop-product-category">' + esc(p.category) + '</span><span class="shop-product-name">' + esc(p.title) + '</span><span class="shop-product-application">' + esc(p.app) + '</span><span class="shop-product-code">' + (p.ref ? 'Ref. ' + esc(p.ref): p.brand ? esc(p.brand): '&nbsp;') + '</span><span class="shop-product-bottom"><span class="shop-price">Sob consulta</span><span class="shop-product-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></span></span></a>';
+		return '<article class="shop-product"><a class="ru-product-link" href="' + esc(productURL(p, fromHome ? defaults(): state, fromHome)) + '"><span class="shop-product-photo"><img draggable="false" src="' + p.image + '" alt="" loading="lazy" decoding="async"><span class="shop-photo-label">Imagem ilustrativa</span></span><span class="shop-product-body"><span class="shop-product-category">' + esc(p.category) + '</span><span class="shop-product-name">' + esc(p.title) + '</span><span class="shop-product-application">' + esc(p.app) + '</span><span class="shop-product-code">' + (p.ref ? 'Ref. ' + esc(p.ref): p.brand ? esc(p.brand): '&nbsp;') + '</span><span class="shop-product-bottom"><span class="shop-price">Sob consulta</span><span class="shop-product-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></span></span></a><button type="button" class="ru-card-add" data-quote-add="' + esc(p.id) + '" aria-label="Adicionar ' + esc(p.title) + ' ao orçamento"><i class="bi bi-bag-plus" aria-hidden="true"></i><span>Adicionar ao orçamento</span></button></article>';
 	}
+	// Lista de orçamento local: não representa compra, estoque ou preço confirmado.
+	const cartKey = 'radiadores-uberaba-orcamento-v1';
+	const cart = new Map();
+	const detailQuantity = $('detail-quantity');
+	const confirmation = $('quote-confirmation');
+	let confirmationOrigin = null;
+	function getDetailQuantity() {
+		const raw = Number(detailQuantity.value);
+		return Number.isFinite(raw) ? Math.max(1, Math.min(99, Math.floor(raw))) : 1;
+	}
+	function setDetailQuantity(value) {
+		const next = Math.max(1, Math.min(99, Math.floor(Number(value) || 1)));
+		detailQuantity.value = String(next);
+		$('detail-qty-minus').disabled = next <= 1;
+		$('detail-qty-plus').disabled = next >= 99;
+	}
+	$('detail-qty-minus').addEventListener('click', () => setDetailQuantity(getDetailQuantity() - 1));
+	$('detail-qty-plus').addEventListener('click', () => setDetailQuantity(getDetailQuantity() + 1));
+	detailQuantity.addEventListener('input', () => {
+		const value = getDetailQuantity();
+		$('detail-qty-minus').disabled = value <= 1;
+		$('detail-qty-plus').disabled = value >= 99;
+	});
+	detailQuantity.addEventListener('change', () => setDetailQuantity(getDetailQuantity()));
+	function closeQuoteConfirmation(restoreFocus = false) {
+		const origin = confirmationOrigin;
+		confirmation.hidden = true;
+		confirmationOrigin = null;
+		if (restoreFocus && origin?.isConnected) origin.focus({preventScroll: true});
+	}
+	function showQuoteConfirmation(p, quantity, origin, keyboard = false) {
+		confirmationOrigin = origin;
+		confirmation.hidden = false;
+		$('quote-confirmation-message').textContent = quantity + (quantity === 1 ? ' unidade de ' : ' unidades de ') + p.title + ' · ' + cart.get(p.id) + (cart.get(p.id) === 1 ? ' unidade na lista.' : ' unidades na lista.');
+		if (keyboard) $('quote-confirmation-continue').focus({preventScroll: true});
+	}
+	$('quote-confirmation-continue').addEventListener('click', () => closeQuoteConfirmation(true));
+	$('quote-confirmation-close').addEventListener('click', () => closeQuoteConfirmation(true));
+	$('quote-confirmation-view').addEventListener('click', () => closeQuoteConfirmation(false));
+	document.addEventListener('keydown', e => {
+		if (e.key === 'Escape' && !confirmation.hidden) closeQuoteConfirmation(confirmation.contains(document.activeElement));
+	});
+	try {
+		const saved = JSON.parse(localStorage.getItem(cartKey) || '[]');
+		if (Array.isArray(saved)) saved.forEach(entry => {
+			if (Array.isArray(entry) && byId.has(entry[0]) && Number.isInteger(entry[1]) && entry[1] > 0) cart.set(entry[0], Math.min(99, entry[1]));
+		});
+	} catch {}
+	function persistCart() {
+		try { localStorage.setItem(cartKey, JSON.stringify([...cart])); } catch {}
+	}
+	function updateCartBadge() {
+		const count = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
+		$('quote-count').textContent = count;
+		$('quote-cart-link').setAttribute('aria-label', 'Meu orçamento, ' + count + (count === 1 ? ' item' : ' itens'));
+		$('quote-cart-link').classList.toggle('has-items', count > 0);
+		const id = $('detail-add').dataset.quoteAdd;
+		$('detail-cart-link').hidden = !id || !cart.has(id);
+	}
+	function cartMessage() {
+		const lines = ['Olá! Gostaria de solicitar um orçamento para os seguintes produtos:', ''];
+		let index = 0;
+		for (const [id, qty] of cart) {
+			const p = byId.get(id);
+			lines.push((++index) + '. ' + p.title + ' — quantidade: ' + qty);
+			lines.push('   Aplicação: ' + p.app);
+			if (p.ref) lines.push('   Referência: ' + p.ref);
+		}
+		const note = $('quote-note').value.trim();
+		if (note) lines.push('', 'Observações: ' + note);
+		lines.push('', 'Podem confirmar os valores, a disponibilidade e a compatibilidade das peças? Obrigado!');
+		return lines.join('\n');
+	}
+	function updateMessage() {
+		const message = cartMessage();
+		$('quote-send').href = 'https://wa.me/5541997876542?text=' + encodeURIComponent(message);
+	}
+	function renderCart() {
+		$('quote-empty').hidden = cart.size > 0;
+		$('quote-layout').hidden = cart.size === 0;
+		$('quote-distinct').textContent = cart.size;
+		$('quote-total').textContent = [...cart.values()].reduce((sum, qty) => sum + qty, 0);
+		$('quote-items').innerHTML = [...cart].map(([id, qty]) => {
+			const p = byId.get(id);
+			return '<article class="ru-cart-row"><a class="ru-cart-img" href="' + esc(productURL(p, defaults())) + '"><img src="' + p.image + '" alt="" loading="lazy" draggable="false"></a><div class="ru-cart-item-info"><span class="shop-product-category">' + esc(p.category) + '</span><a class="ru-cart-item-title" href="' + esc(productURL(p, defaults())) + '">' + esc(p.title) + '</a><small>' + esc(p.app) + '</small>' + (p.ref ? '<small>Ref. ' + esc(p.ref) + '</small>' : '') + '</div><div class="ru-qty"><button type="button" data-quote-qty="' + esc(id) + '" data-delta="-1" aria-label="Diminuir quantidade de ' + esc(p.title) + '" ' + (qty <= 1 ? 'disabled' : '') + '>−</button><span aria-label="Quantidade">' + qty + '</span><button type="button" data-quote-qty="' + esc(id) + '" data-delta="1" aria-label="Aumentar quantidade de ' + esc(p.title) + '" ' + (qty >= 99 ? 'disabled' : '') + '>+</button></div><button type="button" class="ru-cart-remove" data-quote-remove="' + esc(id) + '" aria-label="Remover ' + esc(p.title) + '"><i class="bi bi-trash" aria-hidden="true"></i></button></article>';
+		}).join('');
+		updateCartBadge();
+		updateMessage();
+	}
+	function commitCart() {
+		persistCart();
+		updateCartBadge();
+		if (currentView === 'cart') renderCart();
+	}
+	document.addEventListener('click', e => {
+		const add = e.target.closest('[data-quote-add]');
+		if (!add) return;
+		const p = byId.get(add.dataset.quoteAdd);
+		if (!p) return;
+		const fromDetail = add.id === 'detail-add';
+		const quantity = fromDetail ? getDetailQuantity() : 1;
+		const previous = cart.get(p.id) || 0;
+		if (previous + quantity > 99) {
+			closeQuoteConfirmation(false);
+			notify(previous >= 99 ? 'Quantidade máxima de 99 unidades por item.' : 'Você pode adicionar até ' + (99 - previous) + ' unidades deste produto.');
+			return;
+		}
+		cart.set(p.id, previous + quantity);
+		commitCart();
+		if (fromDetail) setDetailQuantity(1);
+		showQuoteConfirmation(p, quantity, add, e.detail === 0);
+	});
+	$('quote-items').addEventListener('click', e => {
+		const quantity = e.target.closest('[data-quote-qty]');
+		const remove = e.target.closest('[data-quote-remove]');
+		if (quantity) {
+			const id = quantity.dataset.quoteQty;
+			if (!cart.has(id)) return;
+			cart.set(id, Math.max(1, Math.min(99, cart.get(id) + Number(quantity.dataset.delta))));
+			commitCart();
+			const replacement = Array.from($('quote-items').querySelectorAll('[data-quote-qty]')).find(b => b.dataset.quoteQty === id && b.dataset.delta === quantity.dataset.delta && !b.disabled);
+			replacement?.focus({preventScroll: true});
+		} else if (remove) {
+			cart.delete(remove.dataset.quoteRemove);
+			commitCart();
+			notify('Produto removido do orçamento.');
+			($('quote-items').querySelector('button:not(:disabled)') || document.querySelector('#quote-empty a')).focus({preventScroll: true});
+		}
+	});
+	$('quote-clear').addEventListener('click', () => {
+		cart.clear();
+		commitCart();
+		document.querySelector('#quote-empty a').focus({preventScroll: true});
+	});
+	$('quote-note').addEventListener('input', updateMessage);
+	updateCartBadge();
+
 	// Editorial selection; no claim of sales data.
 	$('featured-products').innerHTML =['rad-santafe20', 'fan-polo', 'def-tucson', 'adi-acdelco', 'rad-santana', 'fan-pajero'].map(id => byId.get(id)).filter(Boolean).map(p => card(p, true)).join('');
 	function syncNav() {
 		document.querySelectorAll('#links [data-category]').forEach(b => {
-			const active = currentView !== 'home' && b.dataset.category === state.categoria;
+			const active = currentView !== 'home' && (b.dataset.category === state.categoria || b.dataset.category === 'Radiadores' && state.categoria.startsWith('Radiadores para'));
 			b.classList.toggle('active', active);
 			b.setAttribute('aria-pressed', String(active))
 		})
@@ -485,11 +745,11 @@ document.addEventListener('keydown', e => {
 			history.replaceState(null, '', catalogueURL(state));
 			currentHash = location.hash
 		}
-		const heading = state.busca ? 'Resultados para “' + state.busca + '”': state.categoria || 'Catálogo de produtos';
+		const heading = state.similares ? 'Similares a ' + byId.get(state.similares).title : state.busca ? 'Resultados para “' + state.busca + '”': state.categoria || 'Catálogo de produtos';
 		$('shop-title').textContent = heading;
-		$('catalog-subtitle').textContent = state.busca ? 'Utilize os filtros para refinar os resultados da pesquisa.': 'Consulte peças por veículo, categoria ou referência.';
-		$('catalog-crumb').hidden = !state.busca && !state.categoria;
-		$('catalog-crumb').textContent = ' / ' + (state.busca ? 'Pesquisa': state.categoria);
+		$('catalog-subtitle').textContent = state.similares ? 'Outras peças da mesma categoria. Confirme a aplicação com nossa equipe.' : state.busca ? 'Utilize os filtros para refinar os resultados da pesquisa.': 'Consulte peças por veículo, categoria ou referência.';
+		$('catalog-crumb').hidden = !state.busca && !state.categoria && !state.similares;
+		$('catalog-crumb').textContent = ' / ' + (state.similares ? 'Similares' : state.busca ? 'Pesquisa': state.categoria);
 		document.title = heading + ' | Radiadores Uberaba';
 		$('shop-results').textContent = list.length + ' ' + (list.length === 1 ? 'produto encontrado': 'produtos encontrados');
 		grid.innerHTML = list.slice((state.pagina - 1) * pageSize, state.pagina * pageSize).map(p => card(p)).join('');
@@ -497,8 +757,8 @@ document.addEventListener('keydown', e => {
 		$('shop-empty-title').textContent = state.categoria && !state.busca ? 'Nenhum produto listado com estes critérios': 'Nenhum produto encontrado';
 		$('shop-empty-text').textContent = 'Revise o modelo, o código ou os filtros selecionados. Nossa equipe pode auxiliar na identificação da peça.';
 		$('shop-empty-contact').href = 'https://wa.me/5541997876542?text=' + encodeURIComponent('Olá! Gostaria de consultar uma peça' + (state.categoria ? ' da categoria ' + state.categoria: '') + (state.busca ? ' para ' + state.busca: '') + '.');
-		const chips =[['busca', 'Busca'],['categoria', 'Categoria'],['montadora', 'Montadora'],['ano', 'Ano'],['marca', 'Marca']];
-		$('shop-applied').innerHTML = chips.filter(([k]) => state[k]).map(([k, label]) => '<button type="button" data-remove-filter="' + k + '" aria-label="Remover filtro ' + label + '">' + esc(state[k]) + ' <i class="bi bi-x" aria-hidden="true"></i></button>').join('');
+		const chips =[['busca', 'Busca'],['categoria', 'Categoria'],['montadora', 'Montadora'],['ano', 'Ano'],['marca', 'Marca'],['similares', 'Similares']];
+		$('shop-applied').innerHTML = chips.filter(([k]) => state[k]).map(([k, label]) => '<button type="button" data-remove-filter="' + k + '" aria-label="Remover filtro ' + label + '">' + esc(k === 'similares' ? 'Produtos similares' : state[k]) + ' <i class="bi bi-x" aria-hidden="true"></i></button>').join('');
 		$('shop-clear').hidden = !chips.some(([k]) => k !== 'busca' && state[k]) && state.ordem === 'default';
 		renderPages(list.length);
 		syncNav();
@@ -512,8 +772,14 @@ document.addEventListener('keydown', e => {
 		$('detail-image').alt = 'Imagem ilustrativa: ' + p.title;
 		const specs = $('detail-specs');
 		specs.replaceChildren();
-		[['Categoria', p.category],['Aplicação informada', p.app],['Referência', p.ref],['Marca da peça', p.brand]].forEach(([k, v]) => {
-			if (!v) return;
+		[
+			['Categoria', p.category], ['Subcategoria', p.line], ['Montadora', p.make], ['Modelo', p.model],
+			['Aplicação informada', p.app], ['Ano', p.year], ['Motor', p.engine], ['Referência', p.ref],
+			['OEM', (p.oem || []).join(' / ')], ['EAN', p.ean], ['Marca da peça', p.brand], ['Garantia', p.warranty]
+		].forEach(([k, v]) => {
+			if (!v && k === 'Subcategoria') return;
+			if (!v && ['Montadora','Modelo','Ano','Motor'].includes(k) && p.category === 'Aditivos') return;
+			if (!v) v = 'Sob consulta';
 			const dt = document.createElement('dt'), dd = document.createElement('dd');
 			dt.textContent = k;
 			dd.textContent = v;
@@ -525,14 +791,31 @@ document.addEventListener('keydown', e => {
 		$('detail-back').innerHTML = '<i class="bi bi-arrow-left" aria-hidden="true"></i> ' + (fromHome ? 'Voltar aos destaques': 'Voltar ao catálogo');
 		search.value = state.busca;
 		typed = state.busca;
+		$('detail-add').dataset.quoteAdd = p.id;
+		setDetailQuantity(1);
+		$('detail-cart-link').hidden = !cart.has(p.id);
+		const similarState = {...defaults(), similares: p.id};
+		const similar = find(similarState);
+		$('related-products').hidden = !similar.length;
+		$('related-grid').innerHTML = similar.slice(0, 4).map(item => card(item)).join('');
+		$('related-all').href = catalogueURL(similarState);
 		document.title = p.title + ' | Radiadores Uberaba';
 	}
 	function renderRoute() {
+		closeQuoteConfirmation(false);
 		hideSuggestions();
 		const hash = location.hash || '#inicio';
 		const[path, query = ''] = hash.split('?');
 		const params = new URLSearchParams(query);
-		if (path === '#/produtos') {
+		if (path === '#/orcamento') {
+			state = defaults();
+			showView('cart');
+			search.value = '';
+			typed = '';
+			renderCart();
+			document.title = 'Meu orçamento | Radiadores Uberaba';
+			window.scrollTo({top: 0, behavior: 'auto'});
+		} else if (path === '#/produtos') {
 			state = parseState(params);
 			showView('catalog');
 			renderCatalog();
