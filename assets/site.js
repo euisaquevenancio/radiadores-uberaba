@@ -536,15 +536,15 @@ document.addEventListener('keydown', e => {
 	}
 	function catalogueURL(v = defaults()) {
 		const q = paramsFor(v).toString();
-		return '#/produtos' + (q ? '?' + q: '')
+		return 'produtos/' + (q ? '?' + q: '')
 	}
 	function productURL(p, state, fromHome = false) {
 		const q = paramsFor(state);
 		if (fromHome) q.set('origem', 'inicio');
 		const qs = q.toString();
-		return '#/produto/' + encodeURIComponent(p.id) + (qs ? '?' + qs: '')
+		return 'produto/' + encodeURIComponent(p.id) + '/' + (qs ? '?' + qs: '')
 	}
-	let state = defaults(), currentView = 'home', currentHash = '', selected = -1, suggestionItems =[], typed = '';
+	let state = defaults(), currentView = 'home', selected = -1, suggestionItems =[], typed = '';
 	function card(p, fromHome = false) {
 		return '<article class="shop-product"><a class="ru-product-link" href="' + esc(productURL(p, fromHome ? defaults(): state, fromHome)) + '"><span class="shop-product-photo"><img draggable="false" src="' + p.image + '" alt="" loading="lazy" decoding="async"><span class="shop-photo-label">Imagem ilustrativa</span></span><span class="shop-product-body"><span class="shop-product-category">' + esc(p.category) + '</span><span class="shop-product-name">' + esc(p.title) + '</span><span class="shop-product-application">' + esc(p.app) + '</span><span class="shop-product-code">' + (p.ref ? 'Ref. ' + esc(p.ref): p.brand ? esc(p.brand): '&nbsp;') + '</span><span class="shop-product-bottom"><span class="shop-price">Sob consulta</span><span class="shop-product-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></span></span></a><button type="button" class="ru-card-add" data-quote-add="' + esc(p.id) + '" aria-label="Adicionar ' + esc(p.title) + ' ao orçamento"><i class="bi bi-bag-plus" aria-hidden="true"></i><span>Adicionar ao orçamento</span></button></article>';
 	}
@@ -590,12 +590,29 @@ document.addEventListener('keydown', e => {
 	document.addEventListener('keydown', e => {
 		if (e.key === 'Escape' && !confirmation.hidden) closeQuoteConfirmation(confirmation.contains(document.activeElement));
 	});
-	try {
-		const saved = JSON.parse(localStorage.getItem(cartKey) || '[]');
-		if (Array.isArray(saved)) saved.forEach(entry => {
-			if (Array.isArray(entry) && byId.has(entry[0]) && Number.isInteger(entry[1]) && entry[1] > 0) cart.set(entry[0], Math.min(99, entry[1]));
-		});
-	} catch {}
+	function restoreCart() {
+		try {
+			const saved = JSON.parse(localStorage.getItem(cartKey) || '[]');
+			cart.clear();
+			if (Array.isArray(saved)) saved.forEach(entry => {
+				if (Array.isArray(entry) && byId.has(entry[0]) && Number.isInteger(entry[1]) && entry[1] > 0) cart.set(entry[0], Math.min(99, entry[1]));
+			});
+		} catch {}
+	}
+	restoreCart();
+
+	function refreshCart() {
+		restoreCart();
+		updateCartBadge();
+		if (currentView === 'cart') renderCart();
+	}
+
+	window.addEventListener('pageshow', event => {
+		if (event.persisted) refreshCart();
+	});
+	window.addEventListener('storage', event => {
+		if (event.key === cartKey || event.key === null) refreshCart();
+	});
 	function persistCart() {
 		try { localStorage.setItem(cartKey, JSON.stringify([...cart])); } catch {}
 	}
@@ -707,14 +724,29 @@ document.addEventListener('keydown', e => {
 		currentView = name;
 		syncNav()
 	}
-	function go(hash) {
+	// Os endereços são relativos à raiz do site, inclusive no GitHub Pages.
+	function siteURL(path) {
+		return new URL(path, document.baseURI).href;
+	}
+
+	function go(path) {
 		hideSuggestions();
-		if (location.hash === hash) renderRoute();
-		else location.hash = hash
+		const destination = siteURL(path);
+		if (location.href === destination) renderRoute();
+		else location.assign(destination);
+	}
+
+	// Preserva os links publicados pelas versões anteriores do site.
+	function redirectLegacyRoute() {
+		const [path, query = ''] = location.hash.slice(2).split('?');
+		if (!location.hash.startsWith('#/')) return false;
+		if (path !== 'orcamento' && path !== 'produtos' && !/^produto\/[a-z0-9-]+$/.test(path)) return false;
+		location.replace(siteURL(path + '/' + (query ? '?' + query : '')));
+		return true;
 	}
 	function replaceCatalog() {
-		history.replaceState(null, '', catalogueURL(state));
-		currentHash = location.hash;
+		history.replaceState(null, '', siteURL(catalogueURL(state)));
+
 		renderCatalog()
 	}
 	function renderPages(total) {
@@ -742,8 +774,8 @@ document.addEventListener('keydown', e => {
 		const list = find(state), max = Math.max(1, Math.ceil(list.length / pageSize));
 		if (state.pagina > max) {
 			state.pagina = max;
-			history.replaceState(null, '', catalogueURL(state));
-			currentHash = location.hash
+			history.replaceState(null, '', siteURL(catalogueURL(state)));
+
 		}
 		const heading = state.similares ? 'Similares a ' + byId.get(state.similares).title : state.busca ? 'Resultados para “' + state.busca + '”': state.categoria || 'Catálogo de produtos';
 		$('shop-title').textContent = heading;
@@ -804,10 +836,12 @@ document.addEventListener('keydown', e => {
 	function renderRoute() {
 		closeQuoteConfirmation(false);
 		hideSuggestions();
-		const hash = location.hash || '#inicio';
-		const[path, query = ''] = hash.split('?');
-		const params = new URLSearchParams(query);
-		if (path === '#/orcamento') {
+		if (redirectLegacyRoute()) return;
+		const url = new URL(location.href);
+		const base = new URL(document.baseURI);
+		const path = url.pathname.slice(base.pathname.length).replace(/(?:^|\/)index\.html$/, '').replace(/^\/+|\/+$/g, '');
+		const params = url.searchParams;
+		if (path === 'orcamento') {
 			state = defaults();
 			showView('cart');
 			search.value = '';
@@ -815,7 +849,7 @@ document.addEventListener('keydown', e => {
 			renderCart();
 			document.title = 'Meu orçamento | Radiadores Uberaba';
 			window.scrollTo({top: 0, behavior: 'auto'});
-		} else if (path === '#/produtos') {
+		} else if (path === 'produtos') {
 			state = parseState(params);
 			showView('catalog');
 			renderCatalog();
@@ -824,14 +858,14 @@ document.addEventListener('keydown', e => {
 				behavior: 'auto'
 			})
 		}
-		else if (path.startsWith('#/produto/')) {
+		else if (path.startsWith('produto/')) {
 			let id = '';
 			try {
-				id = decodeURIComponent(path.slice('#/produto/'.length))
+				id = decodeURIComponent(path.slice('produto/'.length))
 			} catch {}
 			const p = byId.get(id);
 			if (!p) {
-				go('#/produtos');
+				go('produtos/');
 				return
 			}
 			state = parseState(params);
@@ -847,7 +881,7 @@ document.addEventListener('keydown', e => {
 			search.value = '';
 			typed = '';
 			document.title = 'Radiadores Uberaba | Radiadores e Ar-Condicionado em Curitiba';
-			const target = path.startsWith('#') ? $(path.slice(1)): null;
+			const target = url.hash ? $(url.hash.slice(1)) : null;
 			if (target) requestAnimationFrame(() => target.scrollIntoView({
 				block: 'start',
 				behavior: 'auto'
@@ -857,7 +891,7 @@ document.addEventListener('keydown', e => {
 				behavior: 'auto'
 			});
 		}
-		currentHash = location.hash;
+
 	}
 	window.openProductCategory = name => go(catalogueURL({
 		...defaults(),
