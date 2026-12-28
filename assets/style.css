@@ -2268,9 +2268,9 @@ html {
 }
 
 .site-footer {
-	background: #202124;
-	color: #d4d5d7;
-	border-top: 3px solid var(--orange);
+	background: #fff;
+	color: #4f5358;
+	border-top: 1px solid #e5e7eb;
 }
 
 .footer-content {
@@ -2285,17 +2285,17 @@ html {
 	font-size: 23px;
 	font-weight: 750;
 	letter-spacing: -.03em;
-	color: white;
+	color: var(--dark);
 	text-decoration: none;
 }
 
 .footer-brand>a span {
-	color: #ff925b;
+	color: #b93e09;
 }
 
 .footer-brand p {
 	max-width: 285px;
-	color: #bfc1c5;
+	color: #4f5358;
 	font-size: 14px;
 	line-height: 1.6;
 	margin: 13px 0 19px;
@@ -2311,17 +2311,18 @@ html {
 	height: 36px;
 	display: grid;
 	place-items: center;
-	border: 1px solid #ffffff30;
+	border: 1px solid #e1e3e6;
 	border-radius: 8px;
 	font-size: 16px;
-	color: white;
+	color: #b93e09;
 	text-decoration: none;
 	transition: background .2s,border-color .2s;
 }
 
 .footer-social a:hover {
-	background: var(--orange);
-	border-color: var(--orange);
+	background: #b93e09;
+	border-color: #b93e09;
+	color: #fff;
 }
 
 .footer-nav,.footer-contact {
@@ -2335,19 +2336,19 @@ html {
 .footer-content h2 {
 	font-size: 15px;
 	font-weight: 700;
-	color: white;
+	color: var(--dark);
 	margin: 2px 0 4px;
 }
 
 .footer-nav a,.footer-contact a,.footer-contact span {
 	font-size: 13px;
-	color: #c6c8cb;
+	color: #4f5358;
 	text-decoration: none;
 	line-height: 1.45;
 }
 
 .footer-nav a:hover,.footer-contact a:hover {
-	color: #ff945c;
+	color: #b93e09;
 }
 
 .footer-contact a,.footer-contact span {
@@ -2358,14 +2359,15 @@ html {
 }
 
 .footer-contact i {
-	color: #ff945c;
+	color: #b93e09;
 	font-size: 15px;
 	flex: none;
 }
 
 .footer-bottom {
-	border-top: 1px solid #ffffff1e;
-	color: #aeb1b5;
+	border-top: 1px solid #e5e7eb;
+	color: #565b61;
+	background: #f5f6f7;
 	font-size: 12px;
 }
 
@@ -2382,13 +2384,13 @@ html {
 	display: flex;
 	gap: 7px;
 	align-items: center;
-	color: #e8e8e8;
+	color: var(--dark);
 	white-space: nowrap;
 	text-decoration: none;
 }
 
 .footer-bottom a:hover {
-	color: #ff945c;
+	color: #b93e09;
 }
 
 @media(max-width:1000px) {
@@ -4195,7 +4197,7 @@ main section[id] {
 
 .ru-footer-units strong {
 	font-size: 13px;
-	color: #fff;
+	color: var(--dark);
 }
 
 .footer-content {
@@ -5942,19 +5944,19 @@ main section[id] {
 .ru-identity .ru-identity-photo {
 	margin: 0;
 	align-self: center;
+	min-width: 0;
 	min-height: 0;
-	aspect-ratio: 4/3;
-	border-radius: 14px;
-	background: #17181a;
+	aspect-ratio: auto;
+	border-radius: 12px;
+	background: transparent;
 	overflow: hidden;
 }
 
 .ru-identity .ru-identity-photo img {
-	position: absolute;
-	inset: 0;
+	position: static;
 	display: block;
 	width: 100%;
-	height: 100%;
+	height: auto;
 	object-fit: contain;
 }
 
@@ -6039,7 +6041,7 @@ main section[id] {
 }
 
 .site-footer {
-	border-top: 1px solid #ffffff18;
+	border-top: 1px solid #e5e7eb;
 }
 
 .footer-bottom .ru-credit {
@@ -6051,14 +6053,14 @@ main section[id] {
 
 .footer-bottom .ru-credit a {
 	display: inline;
-	color: #fff;
+	color: var(--dark);
 	font-weight: 650;
 	text-decoration: none;
 	transition: color .25s;
 }
 
 .footer-bottom .ru-credit a:hover,.footer-bottom .ru-credit a:focus-visible {
-	color: #ff945c;
+	color: #b93e09;
 }
 
 .ru-scroll-top {
@@ -7510,7 +7512,7 @@ main section[id],#contato {
 /* Formas de pagamento no rodapé */
 
 .footer-payments {
-	border-top: 1px solid #ffffff1e;
+	border-top: 1px solid #e5e7eb;
 }
 
 .footer-payments-content {
@@ -7526,7 +7528,7 @@ main section[id],#contato {
 	margin: 0;
 	font-size: 15px;
 	font-weight: 700;
-	color: #fff;
+	color: var(--dark);
 }
 
 .footer-payments img {
