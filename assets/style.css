@@ -4200,6 +4200,32 @@ main section[id] {
 	color: var(--dark);
 }
 
+.ru-footer-units > div {
+	align-content: start;
+}
+
+.ru-footer-address {
+	margin: 2px 0 0;
+	font-style: normal;
+}
+
+.ru-footer-address a {
+	align-items: flex-start;
+}
+
+.ru-footer-address a span {
+	display: block;
+	overflow-wrap: break-word;
+}
+
+.ru-footer-address a:hover span,
+.ru-footer-address a:focus-visible span {
+	color: #b93e09;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+
 .footer-content {
 	grid-template-columns: .9fr .55fr 1.35fr;
 }

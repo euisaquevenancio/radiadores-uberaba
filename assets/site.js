@@ -831,7 +831,7 @@ document.addEventListener('keydown', e => {
 		}
 		const heading = state.similares ? 'Similares a ' + byId.get(state.similares).title : state.busca ? 'Resultados para “' + state.busca + '”': state.categoria || 'Catálogo de produtos';
 		$('shop-title').textContent = heading;
-		$('catalog-subtitle').textContent = state.similares ? 'Outras peças da mesma categoria. Confirme a aplicação com nossa equipe.' : state.busca ? 'Utilize os filtros para refinar os resultados da pesquisa.': 'Consulte peças por veículo, categoria ou referência.';
+		$('catalog-subtitle').textContent = state.similares ? 'Confira outras peças da mesma categoria. Podemos orientar você sobre a aplicação.' : state.busca ? 'Utilize os filtros para refinar os resultados da pesquisa.': 'Encontre peças em nosso catálogo por veículo, categoria ou referência.';
 		$('catalog-crumb').hidden = !state.busca && !state.categoria && !state.similares;
 		$('catalog-crumb').textContent = ' / ' + (state.similares ? 'Similares' : state.busca ? 'Pesquisa': state.categoria);
 		document.title = heading + ' | Radiadores Uberaba';
@@ -839,7 +839,7 @@ document.addEventListener('keydown', e => {
 		grid.innerHTML = list.slice((state.pagina - 1) * pageSize, state.pagina * pageSize).map(p => card(p)).join('');
 		$('shop-empty').hidden = list.length > 0;
 		$('shop-empty-title').textContent = state.categoria && !state.busca ? 'Nenhum produto listado com estes critérios': 'Nenhum produto encontrado';
-		$('shop-empty-text').textContent = 'Revise o modelo, o código ou os filtros selecionados. Nossa equipe pode auxiliar na identificação da peça.';
+		$('shop-empty-text').textContent = 'Confira o modelo, o código ou os filtros selecionados. Podemos ajudar você a identificar a peça.';
 		$('shop-empty-contact').href = 'https://wa.me/5541997876542?text=' + encodeURIComponent('Olá! Gostaria de consultar uma peça' + (state.categoria ? ' da categoria ' + state.categoria: '') + (state.busca ? ' para ' + state.busca: '') + '.');
 		const chips =[['busca', 'Busca'],['categoria', 'Categoria'],['montadora', 'Montadora'],['ano', 'Ano'],['marca', 'Marca'],['similares', 'Similares']];
 		$('shop-applied').innerHTML = chips.filter(([k]) => state[k]).map(([k, label]) => '<button type="button" data-remove-filter="' + k + '" aria-label="Remover filtro ' + label + '">' + esc(k === 'similares' ? 'Produtos similares' : state[k]) + ' <i class="bi bi-x" aria-hidden="true"></i></button>').join('');
@@ -1213,19 +1213,19 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 					image: imageOf(main),
 					title: 'Especialistas em',
 					em: 'arrefecimento.',
-					description: 'Radiadores novos e seminovos, com orientação técnica na escolha da peça.'
+					description: 'Trabalhamos com radiadores novos e seminovos e ajudamos você a escolher a peça certa.'
 				},
 				{
 					image: extra[0],
 					title: 'Radiadores para',
 					em: 'cada veículo.',
-					description: 'Peças e componentes para veículos nacionais e importados.'
+					description: 'Trabalhamos com peças e componentes para veículos nacionais e importados.'
 				},
 				{
 					image: extra[1],
 					title: 'A peça certa para',
 					em: 'o seu veículo.',
-					description: 'Radiadores, eletroventiladores, condensadores e componentes automotivos.'
+					description: 'Oferecemos radiadores, eletroventiladores, condensadores e componentes automotivos.'
 				}
 			]
 		},
@@ -1235,17 +1235,17 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 				{
 					image: imageOf(heavy),
 					title: 'Linha pesada',
-					description: 'Peças e serviços para veículos pesados.'
+					description: 'Oferecemos peças e serviços para veículos pesados.'
 				},
 				{
 					image: extra[2],
 					title: 'Linha agrícola',
-					description: 'Atendimento a tratores e máquinas agrícolas.'
+					description: 'Atendemos tratores e máquinas agrícolas.'
 				},
 				{
 					image: extra[3],
 					title: 'Linha industrial',
-					description: 'Arrefecimento para empilhadeiras e equipamentos estacionários.'
+					description: 'Atendemos empilhadeiras e equipamentos estacionários.'
 				}
 			]
 		},
@@ -1255,17 +1255,17 @@ document.getElementById('footer-year').textContent = new Date().getFullYear();
 				{
 					image: imageOf(workshop),
 					title: 'Oficina especializada',
-					description: 'Instalação, manutenção e reparos especializados.'
+					description: 'Realizamos instalações, manutenções e reparos.'
 				},
 				{
 					image: extra[4],
 					title: 'Ar-condicionado',
-					description: 'Manutenção e carga de gás automotivo.'
+					description: 'Realizamos manutenção e carga de gás automotivo.'
 				},
 				{
 					image: extra[5],
 					title: 'Arrefecimento',
-					description: 'Limpeza, reparos e substituição de caixas.'
+					description: 'Realizamos limpeza, reparos e substituição de caixas.'
 				}
 			]
 		}
