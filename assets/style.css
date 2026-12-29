@@ -4221,8 +4221,7 @@ main section[id] {
 .ru-footer-address a:hover span,
 .ru-footer-address a:focus-visible span {
 	color: #b93e09;
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	text-decoration: none;
 }
 
 
